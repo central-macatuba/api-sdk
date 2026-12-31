@@ -1,6 +1,6 @@
 # Referência detalhada dos endpoints
 
-Contrato OpenAPI versão **1.1.2**.
+Contrato OpenAPI versão **1.2.0**.
 
 Servidor padrão: `https://publica.api.centralmacatuba.qzz.io`.
 
@@ -345,13 +345,14 @@ Retorna pontos encontrados e o total de registros que correspondem à pesquisa e
 
 **verificar**
 
-Retorna mapas quando tipo=mapas (catálogo sem paginação); nos demais casos retorna pontos filtrados e paginados por page/limit. total representa o total filtrado e quantidade o tamanho da página.
+Retorna mapas quando tipo=mapas (catálogo sem paginação; formato=2d filtra leaflet, formato=3d maplibre/cesium, formato=360 retorna panoramas 360 próprios aprovados); nos demais casos retorna pontos filtrados e paginados por page/limit. total representa o total filtrado e quantidade o tamanho da página.
 
 ### Parâmetros de consulta
 
 | Parâmetro | Obrigatório | Tipo | Descrição |
 |---|---:|---|---|
 | `tipo` | Não | string | — |
+| `formato` | Não | "2d" / "3d" / "360" | Só com tipo=mapas: 2d retorna camadas leaflet, 3d camadas maplibre/cesium, 360 panoramas próprios aprovados. Ausente retorna o catálogo de camadas inteiro. Valor inválido ou sem tipo=mapas responde 400. |
 | `criador` | Não | string | — |
 | `verificado` | Não | string | — |
 | `page` | Não | integer | Página da listagem (base 1). Padrão 1; ignorado em consultas individuais. |
