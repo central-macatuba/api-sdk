@@ -1,6 +1,6 @@
 # Referência detalhada dos endpoints
 
-Contrato OpenAPI versão **1.2.0**.
+Contrato OpenAPI versão **1.3.0**.
 
 Servidor padrão: `https://publica.api.centralmacatuba.qzz.io`.
 
@@ -38,7 +38,7 @@ Retorna aviso quando há exatamente um aviso ativo; caso contrário, retorna a l
 
 **verificar**
 
-Consulta eventos do calendário.
+Consulta eventos do calendário. Eventos recorrentes anuais são projetados para a data consultada: fixos pelo mesmo mês/dia e móveis por pascoa_offset_dias (dias a partir do domingo de Páscoa; Sexta Santa -2, Corpus Christi +60). Projetados expõem data_original e pascoa_offset_dias (inteiro ou null).
 
 ### Parâmetros de consulta
 
@@ -68,7 +68,7 @@ Retorna a data consultada, o dia da semana, se é fim de semana e os eventos ati
 
 **gerar**
 
-Gera o calendário anual em JSON, PDF ou PNG. Para pdf/png, retorno=blob (padrão) devolve o arquivo e retorno=url devolve JSON com a URL pública padronizada do arquivo no R2.
+Gera o calendário anual em JSON, PDF ou PNG. Eventos recorrentes anuais de anos anteriores são projetados: fixos pelo mesmo mês/dia e móveis por pascoa_offset_dias (Páscoa do ano + offset). Para pdf/png, retorno=blob (padrão) devolve o arquivo e retorno=url devolve JSON com a URL pública padronizada do arquivo no R2.
 
 ### Parâmetros de consulta
 
@@ -352,7 +352,7 @@ Retorna mapas quando tipo=mapas (catálogo sem paginação; formato=2d filtra le
 | Parâmetro | Obrigatório | Tipo | Descrição |
 |---|---:|---|---|
 | `tipo` | Não | string | — |
-| `formato` | Não | "2d" / "3d" / "360" | Só com tipo=mapas: 2d retorna camadas leaflet, 3d camadas maplibre/cesium, 360 panoramas próprios aprovados. Ausente retorna o catálogo de camadas inteiro. Valor inválido ou sem tipo=mapas responde 400. |
+| `formato` | Não | "2d" / "3d" / "360" | 2d retorna camadas leaflet, 3d camadas maplibre/cesium, 360 panoramas próprios aprovados. Sem tipo, formato implica tipo=mapas; com tipo diferente de mapas responde 400. Ausente retorna o catálogo de camadas inteiro (com tipo=mapas). Valor inválido responde 400. |
 | `criador` | Não | string | — |
 | `verificado` | Não | string | — |
 | `page` | Não | integer | Página da listagem (base 1). Padrão 1; ignorado em consultas individuais. |
