@@ -277,7 +277,7 @@ export interface paths {
         };
         /**
          * verificar
-         * @description Retorna mapas quando tipo=mapas (catálogo sem paginação); nos demais casos retorna pontos filtrados e paginados por page/limit. total representa o total filtrado e quantidade o tamanho da página.
+         * @description Retorna mapas quando tipo=mapas (catálogo sem paginação; formato=2d filtra leaflet, formato=3d maplibre/cesium, formato=360 retorna panoramas 360 próprios aprovados); nos demais casos retorna pontos filtrados e paginados por page/limit. total representa o total filtrado e quantidade o tamanho da página.
          */
         get: operations["mapa_verificar"];
         put?: never;
@@ -830,6 +830,73 @@ export interface components {
             feito?: string | number | boolean | null;
             criado_em?: string | null;
             atualizado_em?: string | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description Definição de camada de mapa_mapas retornada por mapa/verificar?tipo=mapas. zoom é o zoom máximo da camada; url é o fallback raster e style_url o estilo vetorial (engine=maplibre). pitch/bearing nulos significam que o cliente decide o padrão de câmera. */
+        MapaMapa: {
+            mapa_id: number;
+            nome: string;
+            tipo: string;
+            /** @enum {string|null} */
+            engine: "leaflet" | "maplibre" | "cesium" | null;
+            /** @description URL de tiles raster (fallback quando há style_url). */
+            url: string;
+            /**
+             * Format: uri
+             * @description Estilo vetorial MapLibre (https); obrigatório quando engine=maplibre.
+             */
+            style_url: string | null;
+            /** @description Template https de tiles de terreno (raster-dem), ex. com {z}/{x}/{y}; exige terrain_encoding. */
+            terrain_url: string | null;
+            /** @enum {string|null} */
+            terrain_encoding: "terrarium" | "mapbox" | null;
+            terrain_exaggeration: number | null;
+            /** @description Extrusão de prédios 3D quando o estilo suporta. */
+            buildings: boolean;
+            pitch: number | null;
+            bearing: number | null;
+            attribution: string | null;
+            /** @description Zoom máximo da camada. */
+            zoom: number | null;
+            criado_em: string | null;
+        } & {
+            [key: string]: unknown;
+        };
+        /** @description Panorama 360 próprio aprovado de mapa_panoramas, retornado por mapa/verificar?tipo=mapas&formato=360. imagem é a equirretangular https; hotspots aponta para outros panoramas pelo id. Street View não entra aqui (embed externo). */
+        MapaPanorama: {
+            id: number;
+            titulo: string;
+            /**
+             * Format: uri
+             * @description URL https da imagem equirretangular.
+             */
+            imagem: string;
+            latitude: number;
+            longitude: number;
+            /** @enum {string} */
+            origem: "drone" | "camera-360" | "celular";
+            /** @description Autoria declarada do panorama. */
+            credito: string;
+            /** @description Licença declarada, ex. CC BY 4.0. */
+            licenca: string;
+            /** Format: date */
+            data_captacao: string | null;
+            hotspots: ({
+                /** @description id do panorama de destino. */
+                destino: number;
+                titulo: string;
+            } & {
+                [key: string]: unknown;
+            })[] | null;
+            ordem: number;
+            /**
+             * @description Leitura pública só retorna aprovados.
+             * @enum {string}
+             */
+            status: "aprovado";
+            criado_em: string | null;
+            atualizado_em: string | null;
         } & {
             [key: string]: unknown;
         };
@@ -2543,6 +2610,8 @@ export interface operations {
         parameters: {
             query?: {
                 tipo?: string;
+                /** @description Só com tipo=mapas: 2d retorna camadas leaflet, 3d camadas maplibre/cesium, 360 panoramas próprios aprovados. Ausente retorna o catálogo de camadas inteiro. Valor inválido ou sem tipo=mapas responde 400. */
+                formato?: "2d" | "3d" | "360";
                 criador?: string;
                 verificado?: string;
                 /** @description Página da listagem (base 1). Padrão 1; ignorado em consultas individuais. */
@@ -2580,9 +2649,7 @@ export interface operations {
                         /** @constant */
                         cidade: "Macatuba";
                         total: number;
-                        dados: {
-                            [key: string]: unknown;
-                        }[];
+                        dados: (components["schemas"]["MapaMapa"] | components["schemas"]["MapaPonto"] | components["schemas"]["MapaPanorama"])[];
                         quantidade?: number;
                         paginacao?: {
                             pagina: number;
