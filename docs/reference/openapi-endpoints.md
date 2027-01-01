@@ -6,7 +6,7 @@ Servidor padrão: `https://publica.api.centralmacatuba.qzz.io`.
 
 > Esta página é gerada automaticamente a partir de `openapi/openapi.json`. Ela documenta as operações GET disponibilizadas pela SDK; operações auxiliares do contrato que não fazem parte da allowlist não são expostas como métodos de recurso.
 
-[Abrir o contrato OpenAPI completo](https://github.com/centralmacatuba/api-sdk/blob/principal/openapi/openapi.json).
+[Abrir o contrato OpenAPI completo](https://github.com/central-macatuba/api-sdk/blob/principal/openapi/openapi.json).
 
 ## GET `/api/avisos/verificar`
 
