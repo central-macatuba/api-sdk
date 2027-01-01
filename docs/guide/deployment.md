@@ -6,7 +6,7 @@ A documentação é compilada pelo VitePress e publicada no GitHub Pages pelo wo
 
 Antes da primeira publicação:
 
-1. Abra **Settings → Pages** no repositório `centralmacatuba/api-sdk`.
+1. Abra **Settings → Pages** no repositório `central-macatuba/api-sdk`.
 2. Em **Build and deployment → Source**, selecione **GitHub Actions**.
 3. Salve a configuração.
 
@@ -20,7 +20,7 @@ O domínio personalizado é:
 
 **Antes de criar qualquer registro DNS**, associe o domínio ao repositório:
 
-1. Abra **Settings → Pages** no repositório `centralmacatuba/api-sdk`.
+1. Abra **Settings → Pages** no repositório `central-macatuba/api-sdk`.
 2. Em **Custom domain**, informe `sdk.centralmacatuba.qzz.io` e salve.
 3. Aguarde o GitHub Pages aceitar a configuração. Se houver uma etapa de verificação de propriedade do domínio, conclua-a antes de prosseguir.
 
@@ -30,7 +30,7 @@ Após salvar o domínio no GitHub, crie o registro na zona DNS `centralmacatuba.
 
 | Tipo | Nome | Destino |
 |---|---|---|
-| CNAME | `sdk` | `centralmacatuba.github.io` |
+| CNAME | `sdk` | `central-macatuba.github.io` |
 
 Na primeira configuração, mantenha o registro como **DNS only** no Cloudflare até o GitHub Pages validar o domínio e emitir o certificado TLS.
 
@@ -57,4 +57,4 @@ O build é validado em pull requests e branches de trabalho. A publicação do s
 
 ## Publicação do pacote npm
 
-A publicação do pacote é independente do deploy da documentação e usa Trusted Publishing (OIDC), sem token permanente: o Trusted Publisher está configurado para o repositório `centralmacatuba/api-sdk` e o arquivo `release.yml`, com **Allow npm publish** habilitado, e `NPM_RELEASE_ENABLED=true` está definida. A versão `0.1.0` foi publicada pelo workflow em 14 de dezembro de 2026; novas versões saem pelo mesmo fluxo (changeset → PR de versão → merge → publicação automática), sem publicação manual.
+A publicação do pacote é independente do deploy da documentação e usa Trusted Publishing (OIDC), sem token permanente: o Trusted Publisher está configurado para o repositório `central-macatuba/api-sdk` e o arquivo `release.yml`, com **Allow npm publish** habilitado, e `NPM_RELEASE_ENABLED=true` está definida. A versão `0.1.0` foi publicada pelo workflow em 14 de dezembro de 2026; novas versões saem pelo mesmo fluxo (changeset → PR de versão → merge → publicação automática), sem publicação manual.
