@@ -25,7 +25,7 @@ Não abra uma issue pública para relatar uma vulnerabilidade.
 
 Use um destes canais privados:
 
-- [GitHub Security Advisories](https://github.com/centralmacatuba/api-sdk/security/advisories/new)
+- [GitHub Security Advisories](https://github.com/central-macatuba/api-sdk/security/advisories/new)
   (relato privado de vulnerabilidade), ou
 - e-mail para `centralmacatuba@centralmacatuba.qzz.io`, com o assunto
   começando por `[segurança] api-sdk`.
