@@ -1,0 +1,6 @@
+name: centralmacatuba-api
+version: 0.1.2
+description: Use the Central Macatuba public API and the @centralmacatuba/api TypeScript SDK — 31 public read endpoints, response envelope and real examples, no user authentication.
+author: Desenvolvedor EE (Dev EE)
+license: MIT
+type: skill
