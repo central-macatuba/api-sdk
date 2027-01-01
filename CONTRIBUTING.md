@@ -17,7 +17,7 @@ Para vulnerabilidades, não abra uma issue pública: siga a
 ## Preparando o ambiente
 
 ```bash
-git clone https://github.com/centralmacatuba/api-sdk.git
+git clone https://github.com/central-macatuba/api-sdk.git
 cd api-sdk
 pnpm install --frozen-lockfile
 ```
